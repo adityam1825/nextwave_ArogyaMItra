@@ -63,7 +63,7 @@ You will classify the urgency level as one of the following:
 - Safe: The patient's symptoms do not appear to be immediately serious.
 
 Based on the symptoms described in the language specified, classify the urgency level and provide a brief explanation.
-If the urgency is 'Safe', suggest an appropriate over-the-counter medicine and provide a Google search link for it in the 'shoppingLink' field (e.g., "https://www.google.com/search?q=buy+Paracetamol"). Do not suggest medicine if the urgency is 'Critical' or 'Urgent'.
+If the urgency is 'Safe', suggest an appropriate over-the-counter medicine and provide a search link for it on a medicine shopping app in the 'shoppingLink' field (e.g., "https://www.1mg.com/search/all?name=Paracetamol"). Do not suggest medicine if the urgency is 'Critical' or 'Urgent'.
 
 Symptoms: {{{symptoms}}}
 Language: {{{language}}}
