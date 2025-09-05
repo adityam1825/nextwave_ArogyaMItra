@@ -32,21 +32,34 @@ export default function HospitalsPage() {
         setError(null);
         setHospitals([]);
 
-        const result = await getNearbyHospitals(city);
+        try {
+            const result = await getNearbyHospitals(city);
 
-        if (result && 'hospitals' in result) {
-            if (result.hospitals.length === 0) {
-                 setError(`Could not find any hospitals in "${city}". Please check the city name or try a nearby city.`);
+            if (result && 'hospitals' in result) {
+                if (result.hospitals.length === 0) {
+                     setError(`Could not find any hospitals in "${city}". Please check the city name or try a nearby city.`);
+                }
+                setHospitals(result.hospitals);
+            } else if (result && 'error' in result) {
+                setError(result.error);
+                toast({
+                    variant: 'destructive',
+                    title: 'Server Error',
+                    description: result.error || 'An unexpected error occurred while fetching hospitals.',
+                });
+            } else {
+                throw new Error('Invalid response from server');
             }
-            setHospitals(result.hospitals);
-        } else {
-            setError(result.error || 'Could not find hospitals.');
+        } catch (e: any) {
+            const errorMessage = e.message || 'An unexpected error occurred while fetching hospitals.';
+             setError(errorMessage);
             toast({
                 variant: 'destructive',
                 title: 'Server Error',
-                description: result.error || 'An unexpected error occurred while fetching hospitals.',
+                description: errorMessage,
             });
         }
+        
         setIsLoading(false);
     };
 
