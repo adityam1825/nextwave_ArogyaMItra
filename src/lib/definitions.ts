@@ -13,3 +13,13 @@ export type Message = {
   text: string;
   result?: SymptomCheckResult;
 };
+
+export interface Hospital {
+  placeId: string;
+  name: string;
+  address: string;
+  phoneNumber?: string;
+  rating?: number;
+  userRatingsTotal?: number;
+  photoUrl?: string;
+}

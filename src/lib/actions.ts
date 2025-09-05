@@ -3,6 +3,7 @@
 
 import { multilingualSymptomCheck } from '@/ai/flows/multilingual-symptom-check';
 import { explainLabReport } from '@/ai/flows/ai-lab-report-explanation';
+import { findNearbyHospitals } from '@/ai/flows/find-hospitals-flow';
 
 export async function getSymptomAnalysis(
   symptoms: string,
@@ -30,6 +31,18 @@ export async function getLabReportExplanation(
     console.error('Error in getLabReportExplanation:', error);
     return {
       error: 'An error occurred while explaining the lab report. Please try again.',
+    };
+  }
+}
+
+export async function getNearbyHospitals(latitude: number, longitude: number) {
+  try {
+    const result = await findNearbyHospitals({ latitude, longitude });
+    return result;
+  } catch (error) {
+    console.error('Error in getNearbyHospitals:', error);
+    return {
+      error: 'An error occurred while finding nearby hospitals. Please try again.',
     };
   }
 }
