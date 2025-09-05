@@ -27,37 +27,25 @@ const features = [
 export default function RootPage() {
   return (
     <div className="flex flex-col bg-background">
-      <section className="w-full py-12 md:py-24 lg:py-32">
+      <section className="w-full py-8 md:py-16">
         <div className="container px-4 md:px-6">
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16">
-            <div className="flex flex-col justify-center space-y-4">
-              <div className="space-y-4">
-                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl/none">
-                  Welcome to ArogyaMitra AI Lite
-                </h1>
-                <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Your personal AI health assistant, designed to provide accessible and intelligent healthcare guidance. Get answers, understand reports, and find care, all in one place.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center justify-center">
-              <Image
-                src="https://picsum.photos/600/600"
-                width="600"
-                height="600"
-                alt="Hero"
-                data-ai-hint="health technology"
-                className="mx-auto aspect-square overflow-hidden rounded-xl object-cover"
-              />
+          <div className="flex flex-col items-center justify-center text-center">
+            <div className="space-y-2">
+              <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+                Welcome to ArogyaMitra AI Lite
+              </h1>
+              <p className="max-w-[700px] text-muted-foreground md:text-xl/relaxed">
+                Your personal AI health assistant, designed to provide accessible and intelligent healthcare guidance. Get answers, understand reports, and find care, all in one place.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/40">
-        <div className="container mx-auto px-4 py-16">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4">
+      <section className="w-full py-8 md:py-16 bg-muted/40">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter mb-3">
               Our Features
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -65,7 +53,7 @@ export default function RootPage() {
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-4xl mx-auto">
             {features.map((feature) => (
               <Link href={feature.href} key={feature.title} className="group">
                 <Card className="h-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
