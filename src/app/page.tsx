@@ -32,7 +32,7 @@ export default function RootPage() {
             Welcome to ArogyaMitra AI Lite
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Your personal AI health assistant. Get insights, understand reports, and find care.
+            ArogyaMitra is your personal AI health assistant, designed to provide accessible and intelligent healthcare guidance. Whether you need to understand your symptoms, get a clear explanation of a complex lab report, or find the nearest hospital in an emergency, our AI-powered tools are here to help you make informed health decisions.
           </p>
         </div>
 
