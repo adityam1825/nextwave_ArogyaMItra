@@ -25,7 +25,7 @@ const features = [
 
 export default function RootPage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] bg-background">
+    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] bg-background p-4">
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">
@@ -39,7 +39,7 @@ export default function RootPage() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <Link href={feature.href} key={feature.title} className="group">
-              <Card className="h-full shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
+              <Card className="h-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
                 <CardHeader className="flex-row items-center gap-4">
                   <feature.icon className="h-8 w-8 text-primary" />
                   <CardTitle>{feature.title}</CardTitle>
@@ -49,7 +49,7 @@ export default function RootPage() {
                 </CardContent>
                 <div className="p-6 pt-0">
                     <div className="flex items-center text-sm font-semibold text-primary group-hover:underline">
-                        Go to feature <ArrowRight className="ml-2 h-4 w-4" />
+                        Go to feature <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </div>
                 </div>
               </Card>
