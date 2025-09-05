@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import type { FormEvent } from 'react';
 import { getSymptomAnalysis } from '@/lib/actions';
-import type { Message, Urgency } from '@/lib/definitions';
+import type { Message, Urgency, Language } from '@/lib/definitions';
 import {
   Card,
   CardContent,
@@ -27,8 +27,6 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
-
-type Language = 'en' | 'hi' | 'mr' | 'bn' | 'ta' | 'te' | 'gu';
 
 const UrgencyBadge: React.FC<{ urgency: Urgency }> = ({ urgency }) => {
   const urgencyConfig = {
@@ -197,6 +195,10 @@ export default function SymptomCheckerPage() {
                 <SelectItem value="ta">Tamil</SelectItem>
                 <SelectItem value="te">Telugu</SelectItem>
                 <SelectItem value="gu">Gujarati</SelectItem>
+                <SelectItem value="kn">Kannada</SelectItem>
+                <SelectItem value="ml">Malayalam</SelectItem>
+                <SelectItem value="pa">Punjabi</SelectItem>
+                <SelectItem value="ur">Urdu</SelectItem>
             </SelectContent>
             </Select>
         </CardHeader>

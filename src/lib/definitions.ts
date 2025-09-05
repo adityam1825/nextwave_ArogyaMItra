@@ -1,7 +1,7 @@
 
 export type Urgency = 'Critical' | 'Urgent' | 'Safe';
 
-export type Language = 'en' | 'hi' | 'mr' | 'bn' | 'ta' | 'te' | 'gu';
+export type Language = 'en' | 'hi' | 'mr' | 'bn' | 'ta' | 'te' | 'gu' | 'kn' | 'ml' | 'pa' | 'ur';
 
 export type SymptomCheckResult = {
   urgency: Urgency;

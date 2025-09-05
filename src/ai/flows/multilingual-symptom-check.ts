@@ -16,7 +16,7 @@ const MultilingualSymptomCheckInputSchema = z.object({
     .string()
     .describe("The user's symptoms described in their preferred language."),
   language: z
-    .enum(['en', 'hi', 'mr', 'bn', 'ta', 'te', 'gu'])
+    .enum(['en', 'hi', 'mr', 'bn', 'ta', 'te', 'gu', 'kn', 'ml', 'pa', 'ur'])
     .describe('The language the user used to describe their symptoms.'),
 });
 export type MultilingualSymptomCheckInput = z.infer<

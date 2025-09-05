@@ -110,6 +110,10 @@ export default function LabReportPage() {
                   <SelectItem value="ta">Tamil</SelectItem>
                   <SelectItem value="te">Telugu</SelectItem>
                   <SelectItem value="gu">Gujarati</SelectItem>
+                  <SelectItem value="kn">Kannada</SelectItem>
+                  <SelectItem value="ml">Malayalam</SelectItem>
+                  <SelectItem value="pa">Punjabi</SelectItem>
+                  <SelectItem value="ur">Urdu</SelectItem>
                 </SelectContent>
               </Select>
             </div>
