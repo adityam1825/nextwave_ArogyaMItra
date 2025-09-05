@@ -12,7 +12,7 @@ export default function AppLayout({
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
       <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6">
-        <Link href="/">
+        <Link href="/" className="ml-2">
             <AppLogo />
         </Link>
         <div className="ml-auto flex items-center gap-4">
