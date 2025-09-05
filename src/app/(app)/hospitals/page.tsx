@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Hospital, MapPin, Phone, CircleAlert, Loader2, Search } from 'lucide-react';
+import { Hospital, MapPin, Phone, CircleAlert, Loader2, Search, ChevronLeft } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { getNearbyHospitals } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
 import type { Hospital as HospitalType } from '@/lib/definitions';
@@ -65,6 +66,14 @@ export default function HospitalsPage() {
 
     return (
         <div className="container mx-auto py-8">
+            <div className="mb-6">
+                <Button asChild variant="outline">
+                    <Link href="/">
+                        <ChevronLeft className="mr-2 h-4 w-4" />
+                        Back to Home
+                    </Link>
+                </Button>
+            </div>
             <div className="grid gap-8 md:grid-cols-3">
                 <div className="md:col-span-3 lg:col-span-1">
                      <Card className="shadow-lg">

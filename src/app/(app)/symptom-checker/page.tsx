@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import type { FormEvent } from 'react';
+import Link from 'next/link';
 import { getSymptomAnalysis } from '@/lib/actions';
 import type { Message, Urgency, Language } from '@/lib/definitions';
 import {
@@ -21,7 +22,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Bot, CircleAlert, Mic, Send, User, Stethoscope, Pill, ShoppingCart, Volume2 } from 'lucide-react';
+import { Bot, CircleAlert, Mic, Send, User, Stethoscope, Pill, ShoppingCart, Volume2, ChevronLeft } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -180,7 +181,15 @@ export default function SymptomCheckerPage() {
 
   return (
     <div className="container mx-auto py-8">
-        <Card className="h-[calc(100vh-10rem)] w-full flex flex-col shadow-lg">
+        <div className="mb-6">
+            <Button asChild variant="outline">
+                <Link href="/">
+                    <ChevronLeft className="mr-2 h-4 w-4" />
+                    Back to Home
+                </Link>
+            </Button>
+        </div>
+        <Card className="h-[calc(100vh-14rem)] w-full flex flex-col shadow-lg">
         <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>AI Symptom Checker</CardTitle>
             <Select value={language} onValueChange={(value: Language) => setLanguage(value)}>

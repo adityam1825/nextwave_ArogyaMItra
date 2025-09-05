@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import Link from 'next/link';
 import { getLabReportExplanation } from '@/lib/actions';
 import {
   Card,
@@ -20,7 +21,7 @@ import {
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Upload, FileText, Loader2, CircleAlert, Volume2 } from 'lucide-react';
+import { Upload, FileText, Loader2, CircleAlert, Volume2, ChevronLeft } from 'lucide-react';
 import Image from 'next/image';
 import type { Language } from '@/lib/definitions';
 
@@ -86,6 +87,14 @@ export default function LabReportPage() {
 
   return (
     <div className="container mx-auto py-8">
+      <div className="mb-6">
+          <Button asChild variant="outline">
+              <Link href="/">
+                  <ChevronLeft className="mr-2 h-4 w-4" />
+                  Back to Home
+              </Link>
+          </Button>
+      </div>
       <div className="grid gap-8 md:grid-cols-2">
         <Card className="shadow-lg">
           <CardHeader>
