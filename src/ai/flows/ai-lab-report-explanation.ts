@@ -20,11 +20,11 @@ const ExplainLabReportInputSchema = z.object({
   reportDataUri: z
     .string()
     .describe(
-      "A lab report image or PDF, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+      "A lab report image or PDF, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'.",
     ),
   language: z
-    .enum(['en', 'hi', 'mr'])
-    .describe('The preferred language for the explanation (en: English, hi: Hindi, mr: Marathi).'),
+    .enum(['en', 'hi', 'mr', 'bn', 'ta', 'te', 'gu'])
+    .describe('The preferred language for the explanation.'),
 });
 export type ExplainLabReportInput = z.infer<typeof ExplainLabReportInputSchema>;
 

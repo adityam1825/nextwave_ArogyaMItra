@@ -28,6 +28,8 @@ import { cn } from '@/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 
+type Language = 'en' | 'hi' | 'mr' | 'bn' | 'ta' | 'te' | 'gu';
+
 const UrgencyBadge: React.FC<{ urgency: Urgency }> = ({ urgency }) => {
   const urgencyConfig = {
     Critical: {
@@ -58,7 +60,7 @@ const UrgencyBadge: React.FC<{ urgency: Urgency }> = ({ urgency }) => {
 
 export default function SymptomCheckerPage() {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [language, setLanguage] = useState<'en' | 'hi' | 'mr'>('en');
+  const [language, setLanguage] = useState<Language>('en');
   const [symptoms, setSymptoms] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
@@ -183,7 +185,7 @@ export default function SymptomCheckerPage() {
         <Card className="h-[calc(100vh-10rem)] w-full flex flex-col shadow-lg">
         <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>AI Symptom Checker</CardTitle>
-            <Select value={language} onValueChange={(value: 'en'|'hi'|'mr') => setLanguage(value)}>
+            <Select value={language} onValueChange={(value: Language) => setLanguage(value)}>
             <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Select Language" />
             </SelectTrigger>
@@ -191,6 +193,10 @@ export default function SymptomCheckerPage() {
                 <SelectItem value="en">English</SelectItem>
                 <SelectItem value="hi">Hindi</SelectItem>
                 <SelectItem value="mr">Marathi</SelectItem>
+                <SelectItem value="bn">Bengali</SelectItem>
+                <SelectItem value="ta">Tamil</SelectItem>
+                <SelectItem value="te">Telugu</SelectItem>
+                <SelectItem value="gu">Gujarati</SelectItem>
             </SelectContent>
             </Select>
         </CardHeader>

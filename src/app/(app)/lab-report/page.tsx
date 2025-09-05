@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Upload, FileText, Loader2, CircleAlert, Volume2 } from 'lucide-react';
 import Image from 'next/image';
+import type { Language } from '@/lib/definitions';
 
 type ExplanationResult = {
   explanation: string;
@@ -29,7 +30,7 @@ type ExplanationResult = {
 };
 
 export default function LabReportPage() {
-  const [language, setLanguage] = useState<'en' | 'hi' | 'mr'>('en');
+  const [language, setLanguage] = useState<Language>('en');
   const [file, setFile] = useState<File | null>(null);
   const [filePreview, setFilePreview] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -97,7 +98,7 @@ export default function LabReportPage() {
           <CardContent className="space-y-6">
             <div className="space-y-2">
               <label htmlFor="language" className="font-medium text-sm">Language for Explanation</label>
-              <Select value={language} onValueChange={(value: 'en'|'hi'|'mr') => setLanguage(value)} disabled={isLoading}>
+              <Select value={language} onValueChange={(value: Language) => setLanguage(value)} disabled={isLoading}>
                 <SelectTrigger id="language">
                   <SelectValue placeholder="Select Language" />
                 </SelectTrigger>
@@ -105,6 +106,10 @@ export default function LabReportPage() {
                   <SelectItem value="en">English</SelectItem>
                   <SelectItem value="hi">Hindi</SelectItem>
                   <SelectItem value="mr">Marathi</SelectItem>
+                  <SelectItem value="bn">Bengali</SelectItem>
+                  <SelectItem value="ta">Tamil</SelectItem>
+                  <SelectItem value="te">Telugu</SelectItem>
+                  <SelectItem value="gu">Gujarati</SelectItem>
                 </SelectContent>
               </Select>
             </div>

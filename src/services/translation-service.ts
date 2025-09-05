@@ -2,6 +2,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
+import type { Language } from '@/lib/definitions';
 
 const translationPrompt = ai.definePrompt({
   name: 'translationPrompt',
@@ -16,7 +17,7 @@ const translationPrompt = ai.definePrompt({
 Text: {{{text}}}`,
 });
 
-export async function translateText(text: string, language: 'en' | 'hi' | 'mr'): Promise<string> {
+export async function translateText(text: string, language: Language): Promise<string> {
   const { text: translatedText } = await translationPrompt({ text, language });
   return translatedText;
 }

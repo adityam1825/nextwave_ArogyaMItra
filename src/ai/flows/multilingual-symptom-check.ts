@@ -14,9 +14,9 @@ import wav from 'wav';
 const MultilingualSymptomCheckInputSchema = z.object({
   symptoms: z
     .string()
-    .describe("The user's symptoms described in their preferred language (Hindi, Marathi, or English)."),
+    .describe("The user's symptoms described in their preferred language."),
   language: z
-    .enum(['en', 'hi', 'mr'])
+    .enum(['en', 'hi', 'mr', 'bn', 'ta', 'te', 'gu'])
     .describe('The language the user used to describe their symptoms.'),
 });
 export type MultilingualSymptomCheckInput = z.infer<

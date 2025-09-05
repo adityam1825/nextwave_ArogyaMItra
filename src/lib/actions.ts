@@ -4,10 +4,11 @@
 import { multilingualSymptomCheck } from '@/ai/flows/multilingual-symptom-check';
 import { explainLabReport } from '@/ai/flows/ai-lab-report-explanation';
 import { findNearbyHospitals } from '@/ai/flows/find-hospitals-flow';
+import type { Language } from './definitions';
 
 export async function getSymptomAnalysis(
   symptoms: string,
-  language: 'en' | 'hi' | 'mr'
+  language: Language
 ) {
   try {
     const result = await multilingualSymptomCheck({ symptoms, language });
@@ -22,7 +23,7 @@ export async function getSymptomAnalysis(
 
 export async function getLabReportExplanation(
   reportDataUri: string,
-  language: 'en' | 'hi' | 'mr'
+  language: Language
 ) {
   try {
     const result = await explainLabReport({ reportDataUri, language });
