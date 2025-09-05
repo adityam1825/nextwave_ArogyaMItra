@@ -46,18 +46,22 @@ const findHospitalsFlow = ai.defineFlow(
   async ({ city }) => {
     const places = await findPlacesByText(`hospitals in ${city}`);
 
-    const hospitals = places.map((place: any) => ({
-      placeId: place.id,
-      name: place.displayName?.text || 'Unknown Hospital',
-      address: place.formattedAddress,
-      phoneNumber: place.internationalPhoneNumber,
-      rating: place.rating,
-      userRatingsTotal: place.userRatingCount,
-      photoUrl:
-        place.photos && place.photos.length > 0 && place.photos[0].name
-          ? `https://places.googleapis.com/v1/${place.photos[0].name}/media?maxHeightPx=400&maxWidthPx=400&key=${process.env.GEMINI_API_KEY}`
-          : undefined,
-    }));
+    const hospitals = places.map((place: any) => {
+      let photoUrl;
+      if (place.photos && place.photos.length > 0 && place.photos[0].name) {
+        photoUrl = `https://places.googleapis.com/v1/${place.photos[0].name}/media?maxHeightPx=400&maxWidthPx=400&key=${process.env.GEMINI_API_KEY}`;
+      }
+
+      return {
+        placeId: place.id,
+        name: place.displayName?.text || 'Unknown Hospital',
+        address: place.formattedAddress,
+        phoneNumber: place.internationalPhoneNumber,
+        rating: place.rating,
+        userRatingsTotal: place.userRatingCount,
+        photoUrl: photoUrl,
+      };
+    });
 
     return {
       hospitals,
