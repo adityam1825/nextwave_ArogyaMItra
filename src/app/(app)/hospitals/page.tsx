@@ -81,8 +81,8 @@ export default function HospitalsPage() {
                         <CardHeader>
                             <CardTitle>Find Care Now</CardTitle>
                         </CardHeader>
-                        <CardContent className="flex flex-col items-center gap-4">
-                            <p className="text-center text-muted-foreground">
+                        <CardContent className="flex flex-col gap-4">
+                            <p className="text-sm text-muted-foreground">
                                 Enter a city name to find hospitals and medical centers.
                             </p>
                             <div className="w-full space-y-2">
@@ -92,35 +92,33 @@ export default function HospitalsPage() {
                                     value={city}
                                     onChange={(e) => setCity(e.target.value)}
                                     disabled={isLoading}
-                                    className="h-12 text-lg"
+                                    className="h-11 text-base"
                                 />
-                                <Button size="lg" className="w-full h-14 text-xl font-bold" onClick={findHospitals} disabled={isLoading || !city.trim()}>
+                                <Button size="lg" className="w-full h-12 text-lg font-bold" onClick={findHospitals} disabled={isLoading || !city.trim()}>
                                     {isLoading ? (
-                                        <Loader2 className="mr-4 h-8 w-8 animate-spin" />
+                                        <Loader2 className="mr-2 h-6 w-6 animate-spin" />
                                     ) : (
-                                        <Search className="mr-4 h-8 w-8" />
+                                        <Search className="mr-2 h-6 w-6" />
                                     )}
-                                    Search Hospitals
+                                    Search
                                 </Button>
                             </div>
-                             <p className="text-center text-xs text-muted-foreground pt-4">
-                                For immediate emergencies, always call your local emergency number.
+                             <p className="text-center text-xs text-muted-foreground pt-2">
+                                For immediate emergencies, call your local emergency number.
                             </p>
-                             <Button size="lg" variant="destructive" className="w-full h-16 text-xl font-bold mt-2" asChild>
+                             <Button size="lg" variant="destructive" className="w-full h-14 text-lg font-bold" asChild>
                                 <a href="tel:112">
-                                    <CircleAlert className="mr-4 h-8 w-8" /> SOS - Dial 112
+                                    <CircleAlert className="mr-2 h-6 w-6" /> SOS - Dial 112
                                 </a>
                             </Button>
                         </CardContent>
                     </Card>
                 </div>
                 <div className="md:col-span-3 lg:col-span-2 space-y-6">
-                    <CardHeader className="px-0">
-                        <CardTitle className="flex items-center gap-2">
-                           <Hospital className="h-6 w-6 text-primary"/>
-                           Nearby Hospitals
-                        </CardTitle>
-                    </CardHeader>
+                    <div className="flex items-center gap-2">
+                       <Hospital className="h-6 w-6 text-primary"/>
+                       <h2 className="text-2xl font-bold tracking-tight">Nearby Hospitals</h2>
+                    </div>
 
                     {isLoading && (
                          <div className="flex flex-col items-center justify-center pt-16 text-muted-foreground">
@@ -144,15 +142,15 @@ export default function HospitalsPage() {
                     )}
 
                     {hospitals.map((hospital, index) => (
-                        <Card key={index} className="shadow-lg overflow-hidden">
+                        <Card key={index} className="shadow-lg overflow-hidden transition-shadow hover:shadow-xl">
                            <div className="grid md:grid-cols-2">
                                 <div className="relative h-48 md:h-full">
                                     <Image src={hospital.photoUrl || `https://picsum.photos/600/400?random=${index}`} alt={hospital.name} fill={true} style={{objectFit:"cover"}} data-ai-hint="hospital building" />
                                 </div>
-                                <div className="p-6">
+                                <div className="p-6 flex flex-col">
                                     <h3 className="text-lg font-bold">{hospital.name}</h3>
                                     <p className="text-sm text-muted-foreground">{hospital.rating} &#9733; ({hospital.userRatingsTotal} reviews)</p>
-                                    <div className="mt-4 space-y-2 text-sm">
+                                    <div className="mt-4 space-y-2 text-sm flex-grow">
                                         <div className="flex items-start gap-2">
                                             <MapPin className="h-4 w-4 mt-0.5 text-primary"/>
                                             <span>{hospital.address}</span>

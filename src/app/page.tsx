@@ -1,8 +1,8 @@
 
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, Stethoscope, FileText, Hospital, Sparkles } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 const features = [
   {
@@ -28,17 +28,18 @@ const features = [
 export default function RootPage() {
   return (
     <div className="flex flex-col bg-background">
-      <section className="w-full py-8">
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center justify-center text-center space-y-2">
-            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
-              Welcome to ArogyaMitra AI Lite
-            </h1>
-            <p className="max-w-[700px] text-muted-foreground md:text-xl/relaxed">
-              Your personal AI health assistant, designed to provide accessible and intelligent healthcare guidance. Get answers, understand reports, and find care, all in one place.
-            </p>
+       <section className="relative w-full py-8 text-center bg-cover bg-center bg-no-repeat" style={{backgroundImage: "url('/hero-bg.jpg')"}}>
+          <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
+          <div className="relative container px-4 md:px-6 z-10">
+              <div className="flex flex-col items-center justify-center space-y-2 py-8">
+                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+                  Welcome to ArogyaMitra AI Lite
+                </h1>
+                <p className="max-w-[700px] text-muted-foreground md:text-xl/relaxed">
+                  Your personal AI health assistant, designed to provide accessible and intelligent healthcare guidance. Get answers, understand reports, and find care, all in one place.
+                </p>
+              </div>
           </div>
-        </div>
       </section>
 
       <section className="w-full py-8 md:py-12 bg-muted/40">
@@ -52,10 +53,10 @@ export default function RootPage() {
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
             {features.map((feature) => (
               <Link href={feature.href} key={feature.title} className="group">
-                <Card className="h-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <Card className="h-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col border-primary/20 hover:border-primary">
                   <CardHeader className="flex-row items-center gap-4">
                     <feature.icon className="h-8 w-8 text-primary" />
                     <CardTitle>{feature.title}</CardTitle>

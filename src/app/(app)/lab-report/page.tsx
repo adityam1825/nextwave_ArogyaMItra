@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef } from 'react';
@@ -21,7 +22,7 @@ import {
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Upload, FileText, Loader2, CircleAlert, Volume2, ChevronLeft } from 'lucide-react';
+import { Upload, FileText, Loader2, CircleAlert, Volume2, ChevronLeft, Mic, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import type { Language } from '@/lib/definitions';
 
@@ -165,8 +166,8 @@ export default function LabReportPage() {
               <CardTitle>Results</CardTitle>
               <CardDescription>The explanation will appear below.</CardDescription>
           </CardHeader>
-          <CardContent className="flex-1 flex items-center justify-center">
-              {!filePreview && !isLoading && !result && (
+          <CardContent className="flex-1 flex items-center justify-center p-6">
+              {!filePreview && !isLoading && !result && !error && (
                   <div className="text-center text-muted-foreground">
                       <FileText className="mx-auto h-12 w-12" />
                       <p className="mt-2">Upload a report to see results here.</p>
@@ -190,23 +191,26 @@ export default function LabReportPage() {
 
               {result && (
                   <div className="space-y-4 w-full">
-                      <h3 className="font-semibold">Simplified Explanation:</h3>
-                      <p className="text-sm text-foreground bg-accent/50 p-4 rounded-md">{result.explanation}</p>
+                      <div className="flex items-center gap-2">
+                        <Sparkles className="h-5 w-5 text-primary" />
+                        <h3 className="font-semibold">Simplified Explanation:</h3>
+                      </div>
+                      <p className="text-sm text-foreground bg-accent/50 p-4 rounded-md border">{result.explanation}</p>
                       <div className="space-y-2">
-                          <h3 className="font-semibold">Audio Explanation:</h3>
                           <div className="flex items-center gap-2">
-                              <Volume2 className="h-5 w-5 text-primary" />
-                              <audio controls src={result.explanationAudio} className="w-full h-10">
-                                  Your browser does not support the audio element.
-                              </audio>
+                            <Volume2 className="h-5 w-5 text-primary" />
+                            <h3 className="font-semibold">Audio Explanation:</h3>
                           </div>
+                          <audio controls src={result.explanationAudio} className="w-full h-10">
+                              Your browser does not support the audio element.
+                          </audio>
                       </div>
                   </div>
               )}
 
               {filePreview && !result && !isLoading && !error && (
                   <div className="relative w-full h-full max-h-96 rounded-md overflow-hidden border">
-                      <Image src={filePreview} alt="Lab report preview" fill={true} objectFit="contain" />
+                      <Image src={filePreview} alt="Lab report preview" fill={true} style={{objectFit:"contain"}} />
                   </div>
               )}
           </CardContent>

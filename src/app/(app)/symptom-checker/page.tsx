@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -189,7 +190,7 @@ export default function SymptomCheckerPage() {
                 </Link>
             </Button>
         </div>
-        <Card className="h-[calc(100vh-14rem)] w-full flex flex-col shadow-lg">
+        <Card className="h-[calc(100vh-16rem)] w-full flex flex-col shadow-lg">
         <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>AI Symptom Checker</CardTitle>
             <Select value={language} onValueChange={(value: Language) => setLanguage(value)}>
@@ -218,6 +219,7 @@ export default function SymptomCheckerPage() {
                     <div className="text-center text-muted-foreground pt-16">
                         <Stethoscope className="mx-auto h-12 w-12" />
                         <p className="mt-2">Describe your symptoms to get started.</p>
+                        <p className="text-sm mt-1">e.g., "I have a fever and a headache."</p>
                     </div>
                 )}
                 {messages.map((message) => (
@@ -235,10 +237,10 @@ export default function SymptomCheckerPage() {
                     )}
                     <div
                         className={cn(
-                            'max-w-md rounded-lg p-3',
+                            'max-w-xl rounded-lg p-3 border',
                             message.role === 'user'
                             ? 'bg-primary/20'
-                            : 'bg-accent'
+                            : 'bg-accent/50'
                         )}
                         >
                         {message.result && (
@@ -258,7 +260,7 @@ export default function SymptomCheckerPage() {
                         )}
 
                         {message.result?.suggestedMedicine && (
-                            <div className="mt-4 space-y-3 pt-3 border-t border-border">
+                            <div className="mt-4 space-y-3 pt-3 border-t">
                                <div className="flex items-center gap-2">
                                     <Pill className="h-5 w-5 text-primary"/>
                                     <h4 className="font-semibold text-sm">Suggested Medicine:</h4>
@@ -276,7 +278,7 @@ export default function SymptomCheckerPage() {
                         )}
                         
                         {message.result?.disclaimer && (
-                            <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border italic">{message.result.disclaimer}</p>
+                            <p className="text-xs text-muted-foreground mt-3 pt-3 border-t italic">{message.result.disclaimer}</p>
                         )}
                     </div>
                     {message.role === 'user' && (
@@ -291,7 +293,7 @@ export default function SymptomCheckerPage() {
                     <Avatar className="h-8 w-8 border">
                         <AvatarFallback><Bot className="h-5 w-5 text-primary" /></AvatarFallback>
                     </Avatar>
-                    <div className="max-w-md rounded-lg p-3 bg-accent animate-pulse">
+                    <div className="max-w-md rounded-lg p-3 bg-accent animate-pulse border">
                         <p className="text-sm">Thinking...</p>
                     </div>
                 </div>
@@ -299,16 +301,23 @@ export default function SymptomCheckerPage() {
             </div>
             </ScrollArea>
         </CardContent>
-        <CardFooter className="border-t pt-6">
+        <CardFooter className="border-t pt-4">
             <form onSubmit={handleSubmit} className="flex w-full items-start gap-2">
             <Textarea
                 name="symptoms"
-                placeholder="Describe your symptoms... e.g., 'I have a fever and a headache.'"
+                placeholder="Describe your symptoms..."
                 className="flex-1 resize-none"
                 rows={1}
+                maxRows={5}
                 value={symptoms}
                 onChange={(e) => setSymptoms(e.target.value)}
                 disabled={isLoading}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSubmit(e as any);
+                    }
+                }}
             />
             <Button type="button" variant={isRecording ? 'destructive' : 'outline'} size="icon" onClick={handleMicClick} disabled={isLoading}>
                 <Mic className={cn("h-5 w-5", isRecording && "animate-pulse")} />
@@ -320,11 +329,11 @@ export default function SymptomCheckerPage() {
             </Button>
             </form>
         </CardFooter>
-        <Alert className="mt-4 border-accent bg-accent/50">
+        <Alert className="mt-4 border-accent bg-accent/50 text-sm">
             <CircleAlert className="h-4 w-4" />
             <AlertTitle>Disclaimer</AlertTitle>
             <AlertDescription>
-            This is AI guidance only, not a replacement for doctors. For medical emergencies, please call your local emergency number immediately.
+            This is AI guidance only. For medical emergencies, please call your local emergency number immediately.
             </AlertDescription>
         </Alert>
         </Card>
