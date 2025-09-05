@@ -2,18 +2,17 @@
 /**
  * @fileOverview A flow to find nearby hospitals using a location.
  *
- * - findNearbyHospitals - A function that finds hospitals near a given lat/long.
+ * - findNearbyHospitals - A function that finds hospitals near a given city.
  * - FindHospitalsInput - The input type for the findNearbyHospitals function.
  * - FindHospitalsOutput - The return type for the findNearbyHospitals function.
  */
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import { findNearbyPlaces } from '@/services/places-service';
+import { findPlacesByText } from '@/services/places-service';
 
 const FindHospitalsInputSchema = z.object({
-  latitude: z.number().describe('The latitude of the user'),
-  longitude: z.number().describe('The longitude of the user'),
+  city: z.string().describe('The city to search for hospitals in'),
 });
 export type FindHospitalsInput = z.infer<typeof FindHospitalsInputSchema>;
 
@@ -44,8 +43,8 @@ const findHospitalsFlow = ai.defineFlow(
     inputSchema: FindHospitalsInputSchema,
     outputSchema: FindHospitalsOutputSchema,
   },
-  async ({ latitude, longitude }) => {
-    const places = await findNearbyPlaces(latitude, longitude, 'hospital', 50000);
+  async ({ city }) => {
+    const places = await findPlacesByText(`hospitals in ${city}`);
 
     const hospitals = places.map((place: any) => ({
       placeId: place.id,

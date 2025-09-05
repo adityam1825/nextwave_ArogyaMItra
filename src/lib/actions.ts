@@ -35,9 +35,9 @@ export async function getLabReportExplanation(
   }
 }
 
-export async function getNearbyHospitals(latitude: number, longitude: number) {
+export async function getNearbyHospitals(city: string) {
   try {
-    const result = await findNearbyHospitals({ latitude, longitude });
+    const result = await findNearbyHospitals({ city });
     return result;
   } catch (error) {
     console.error('Error in getNearbyHospitals:', error);

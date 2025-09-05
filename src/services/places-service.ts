@@ -1,22 +1,11 @@
 'use server';
 
-import { z } from 'zod';
-
-const NearybySearchInputSchema = z.object({
-    latitude: z.number(),
-    longitude: z.number(),
-    query: z.string(),
-    maxResultCount: z.number().optional(),
-    radius: z.number().optional(),
-});
-
-export async function findNearbyPlaces(latitude: number, longitude: number, query: string, radius: number = 20000, maxResultCount: number = 10) {
-    
+export async function findPlacesByText(query: string, maxResultCount: number = 10) {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
         throw new Error("GEMINI_API_KEY environment variable not set.");
     }
-    const url = 'https://places.googleapis.com/v1/places:searchNearby';
+    const url = 'https://places.googleapis.com/v1/places:searchText';
 
     const headers = {
         'Content-Type': 'application/json',
@@ -25,17 +14,8 @@ export async function findNearbyPlaces(latitude: number, longitude: number, quer
     };
 
     const body = {
-        "includedTypes": [query],
+        "textQuery": query,
         "maxResultCount": maxResultCount,
-        "locationRestriction": {
-            "circle": {
-            "center": {
-                "latitude": latitude,
-                "longitude": longitude
-            },
-            "radius": radius
-            }
-        }
     };
 
     const response = await fetch(url, {

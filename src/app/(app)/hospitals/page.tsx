@@ -3,72 +3,51 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Hospital, MapPin, Phone, CircleAlert, Loader2, LocateFixed } from 'lucide-react';
+import { Hospital, MapPin, Phone, CircleAlert, Loader2, Search } from 'lucide-react';
 import Image from 'next/image';
 import { getNearbyHospitals } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
 import type { Hospital as HospitalType } from '@/lib/definitions';
+import { Input } from '@/components/ui/input';
 
 export default function HospitalsPage() {
     const [hospitals, setHospitals] = useState<HospitalType[]>([]);
     const [isLoading, setIsLoading] = useState(false);
-    const [locationError, setLocationError] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null);
+    const [city, setCity] = useState('');
     const { toast } = useToast();
 
-    const findHospitals = () => {
-        if (!navigator.geolocation) {
-            setLocationError('Geolocation is not supported by your browser.');
+    const findHospitals = async () => {
+        if (!city.trim()) {
+            setError('Please enter a city name.');
             toast({
                 variant: 'destructive',
-                title: 'Geolocation Error',
-                description: 'Geolocation is not supported by your browser.',
+                title: 'Missing Information',
+                description: 'Please enter a city name to search for hospitals.',
             });
             return;
         }
 
         setIsLoading(true);
-        setLocationError(null);
+        setError(null);
         setHospitals([]);
 
-        navigator.geolocation.getCurrentPosition(
-            async (position) => {
-                const { latitude, longitude } = position.coords;
-                const result = await getNearbyHospitals(latitude, longitude);
+        const result = await getNearbyHospitals(city);
 
-                if (result && 'hospitals' in result) {
-                    setHospitals(result.hospitals);
-                } else {
-                    setLocationError(result.error || 'Could not find hospitals.');
-                    toast({
-                        variant: 'destructive',
-                        title: 'Server Error',
-                        description: result.error || 'An unexpected error occurred while fetching hospitals.',
-                    });
-                }
-                setIsLoading(false);
-            },
-            (error) => {
-                let errorMessage = 'An unknown error occurred.';
-                switch (error.code) {
-                    case error.PERMISSION_DENIED:
-                        errorMessage = 'You denied the request for Geolocation. Please enable it in your browser settings to find nearby hospitals.';
-                        break;
-                    case error.POSITION_UNAVAILABLE:
-                        errorMessage = 'Location information is unavailable.';
-                        break;
-                    case error.TIMEOUT:
-                        errorMessage = 'The request to get user location timed out.';
-                        break;
-                }
-                setLocationError(errorMessage);
-                toast({
-                    variant: 'destructive',
-                    title: 'Geolocation Error',
-                    description: errorMessage,
-                });
-                setIsLoading(false);
+        if (result && 'hospitals' in result) {
+            if (result.hospitals.length === 0) {
+                 setError(`Could not find any hospitals in "${city}". Please check the city name or try a nearby city.`);
             }
-        );
+            setHospitals(result.hospitals);
+        } else {
+            setError(result.error || 'Could not find hospitals.');
+            toast({
+                variant: 'destructive',
+                title: 'Server Error',
+                description: result.error || 'An unexpected error occurred while fetching hospitals.',
+            });
+        }
+        setIsLoading(false);
     };
 
     return (
@@ -81,16 +60,26 @@ export default function HospitalsPage() {
                         </CardHeader>
                         <CardContent className="flex flex-col items-center gap-4">
                             <p className="text-center text-muted-foreground">
-                                Use your current location to find hospitals and medical centers near you.
+                                Enter a city name to find hospitals and medical centers.
                             </p>
-                            <Button size="lg" className="w-full h-16 text-xl font-bold" onClick={findHospitals} disabled={isLoading}>
-                                {isLoading ? (
-                                    <Loader2 className="mr-4 h-8 w-8 animate-spin" />
-                                ) : (
-                                    <LocateFixed className="mr-4 h-8 w-8" />
-                                )}
-                                Find Hospitals Near Me
-                            </Button>
+                            <div className="w-full space-y-2">
+                                <Input 
+                                    type="text"
+                                    placeholder="Enter city name..."
+                                    value={city}
+                                    onChange={(e) => setCity(e.target.value)}
+                                    disabled={isLoading}
+                                    className="h-12 text-lg"
+                                />
+                                <Button size="lg" className="w-full h-14 text-xl font-bold" onClick={findHospitals} disabled={isLoading || !city.trim()}>
+                                    {isLoading ? (
+                                        <Loader2 className="mr-4 h-8 w-8 animate-spin" />
+                                    ) : (
+                                        <Search className="mr-4 h-8 w-8" />
+                                    )}
+                                    Search Hospitals
+                                </Button>
+                            </div>
                              <p className="text-center text-xs text-muted-foreground pt-4">
                                 For immediate emergencies, always call your local emergency number.
                             </p>
@@ -111,21 +100,21 @@ export default function HospitalsPage() {
                     {isLoading && (
                          <div className="flex flex-col items-center justify-center pt-16 text-muted-foreground">
                             <Loader2 className="h-12 w-12 animate-spin text-primary" />
-                            <p className="mt-4">Searching for hospitals near you...</p>
+                            <p className="mt-4">Searching for hospitals...</p>
                         </div>
                     )}
 
-                    {locationError && !isLoading && (
+                    {error && !isLoading && (
                          <div className="flex flex-col items-center justify-center pt-16 text-destructive">
                             <CircleAlert className="h-12 w-12" />
-                            <p className="mt-4 text-center">{locationError}</p>
+                            <p className="mt-4 text-center">{error}</p>
                         </div>
                     )}
 
-                    {!isLoading && !locationError && hospitals.length === 0 && (
+                    {!isLoading && !error && hospitals.length === 0 && (
                         <div className="flex flex-col items-center justify-center pt-16 text-muted-foreground">
                             <Hospital className="h-12 w-12" />
-                            <p className="mt-4 text-center">Click "Find Hospitals Near Me" to begin your search.</p>
+                            <p className="mt-4 text-center">Enter a city to begin your search.</p>
                         </div>
                     )}
 
