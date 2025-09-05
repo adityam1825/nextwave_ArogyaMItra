@@ -27,27 +27,29 @@ const features = [
 export default function RootPage() {
   return (
     <div className="flex flex-col bg-background">
-      <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48">
+      <section className="w-full py-12 md:py-24 lg:py-32">
         <div className="container px-4 md:px-6">
-          <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16">
             <div className="flex flex-col justify-center space-y-4">
-              <div className="space-y-2">
-                <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+              <div className="space-y-4">
+                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl/none">
                   Welcome to ArogyaMitra AI Lite
                 </h1>
-                <p className="max-w-[600px] text-muted-foreground md:text-xl">
+                <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                   Your personal AI health assistant, designed to provide accessible and intelligent healthcare guidance. Get answers, understand reports, and find care, all in one place.
                 </p>
               </div>
             </div>
-            <Image
-              src="https://picsum.photos/600/400"
-              width="600"
-              height="400"
-              alt="Hero"
-              data-ai-hint="health technology"
-              className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last lg:aspect-square"
-            />
+            <div className="flex items-center justify-center">
+              <Image
+                src="https://picsum.photos/600/600"
+                width="600"
+                height="600"
+                alt="Hero"
+                data-ai-hint="health technology"
+                className="mx-auto aspect-square overflow-hidden rounded-xl object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
