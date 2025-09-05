@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, Stethoscope, FileText, Hospital } from 'lucide-react';
+import { ArrowRight, Stethoscope, FileText, Hospital, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
 const features = [
@@ -55,6 +55,15 @@ export default function RootPage() {
               </Card>
             </Link>
           ))}
+            <Card className="h-full shadow-lg flex flex-col bg-accent/50 border-dashed">
+                <CardHeader className="flex-row items-center gap-4">
+                  <Sparkles className="h-8 w-8 text-muted-foreground" />
+                  <CardTitle className="text-muted-foreground">More Tools Coming Soon</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <p className="text-muted-foreground">We're always working on new ways to help you stay informed about your health.</p>
+                </CardContent>
+            </Card>
         </div>
       </div>
     </div>
