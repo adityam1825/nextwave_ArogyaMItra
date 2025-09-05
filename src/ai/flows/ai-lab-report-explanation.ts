@@ -40,6 +40,11 @@ export async function explainLabReport(input: ExplainLabReportInput): Promise<Ex
 
 const explainLabReportPrompt = ai.definePrompt({
   name: 'explainLabReportPrompt',
+  input: {
+    schema: z.object({
+      labReportData: z.string(),
+    }),
+  },
   prompt: `You are a medical expert who can explain lab reports in simple terms to non-medical people.
 
   Based on the lab report data, provide a simplified explanation of the results. Keep it concise and easy to understand.
@@ -47,6 +52,11 @@ const explainLabReportPrompt = ai.definePrompt({
 
   Lab Report Data:
   {{labReportData}}`,
+  output: {
+    schema: z.object({
+      explanation: z.string(),
+    }),
+  },
 });
 
 async function textToSpeech(text: string) {
