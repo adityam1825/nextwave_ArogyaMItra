@@ -33,7 +33,7 @@ const mockHospitals = [
 
 export default function HospitalsPage() {
     return (
-        <div className="container mx-auto">
+        <div className="container mx-auto py-8">
             <div className="grid gap-8 md:grid-cols-3">
                 <div className="md:col-span-3 lg:col-span-1">
                     <Card className="shadow-lg">
@@ -61,7 +61,7 @@ export default function HospitalsPage() {
                         <Card key={index} className="shadow-lg overflow-hidden">
                            <div className="grid md:grid-cols-2">
                                 <div className="relative h-48 md:h-full">
-                                    <Image src={hospital.image} alt={hospital.name} layout="fill" objectFit="cover" data-ai-hint={hospital.hint}/>
+                                    <Image src={hospital.image} alt={hospital.name} fill={true} objectFit="cover" data-ai-hint={hospital.hint}/>
                                 </div>
                                 <div className="p-6">
                                     <h3 className="text-lg font-bold">{hospital.name}</h3>

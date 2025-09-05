@@ -1,5 +1,62 @@
-import { redirect } from 'next/navigation';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ArrowRight, Stethoscope, FileText, Hospital } from 'lucide-react';
+import Link from 'next/link';
+
+const features = [
+  {
+    title: 'Symptom Checker',
+    description: 'Analyze your symptoms with our AI assistant.',
+    href: '/symptom-checker',
+    icon: Stethoscope,
+  },
+  {
+    title: 'Lab Report Explainer',
+    description: 'Get a simple explanation of your lab reports.',
+    href: '/lab-report',
+    icon: FileText,
+  },
+  {
+    title: 'Nearby Hospitals',
+    description: 'Find hospitals and emergency services near you.',
+    href: '/hospitals',
+    icon: Hospital,
+  },
+];
 
 export default function RootPage() {
-  redirect('/symptom-checker');
+  return (
+    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] bg-background">
+      <div className="container mx-auto px-4 py-16">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">
+            Welcome to ArogyaMitra AI Lite
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Your personal AI health assistant. Get insights, understand reports, and find care.
+          </p>
+        </div>
+
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature) => (
+            <Link href={feature.href} key={feature.title} className="group">
+              <Card className="h-full shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <CardHeader className="flex-row items-center gap-4">
+                  <feature.icon className="h-8 w-8 text-primary" />
+                  <CardTitle>{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <p className="text-muted-foreground">{feature.description}</p>
+                </CardContent>
+                <div className="p-6 pt-0">
+                    <div className="flex items-center text-sm font-semibold text-primary group-hover:underline">
+                        Go to feature <ArrowRight className="ml-2 h-4 w-4" />
+                    </div>
+                </div>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }

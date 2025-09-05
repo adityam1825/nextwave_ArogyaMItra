@@ -84,114 +84,116 @@ export default function LabReportPage() {
   };
 
   return (
-    <div className="grid gap-8 md:grid-cols-2">
-      <Card className="shadow-lg">
-        <CardHeader>
-          <CardTitle>AI Lab Report Explainer</CardTitle>
-          <CardDescription>
-            Upload your lab report (image or PDF) and our AI will provide a
-            simple explanation.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-2">
-            <label htmlFor="language" className="font-medium text-sm">Language for Explanation</label>
-            <Select value={language} onValueChange={(value: 'en'|'hi'|'mr') => setLanguage(value)} disabled={isLoading}>
-              <SelectTrigger id="language">
-                <SelectValue placeholder="Select Language" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="en">English</SelectItem>
-                <SelectItem value="hi">Hindi</SelectItem>
-                <SelectItem value="mr">Marathi</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-2">
-             <label htmlFor="file-upload" className="font-medium text-sm">Upload Report</label>
-            <div className="flex items-center gap-2">
-              <Input
-                id="file-upload"
-                type="file"
-                ref={fileInputRef}
-                onChange={handleFileChange}
-                accept="image/*,.pdf"
-                className="hidden"
-                disabled={isLoading}
-              />
-               <Button variant="outline" onClick={() => fileInputRef.current?.click()} disabled={isLoading}>
-                 <Upload className="mr-2 h-4 w-4" />
-                 {file ? 'Change file' : 'Choose file'}
-               </Button>
-               {file && <span className="text-sm text-muted-foreground truncate">{file.name}</span>}
+    <div className="container mx-auto py-8">
+      <div className="grid gap-8 md:grid-cols-2">
+        <Card className="shadow-lg">
+          <CardHeader>
+            <CardTitle>AI Lab Report Explainer</CardTitle>
+            <CardDescription>
+              Upload your lab report (image or PDF) and our AI will provide a
+              simple explanation.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="space-y-2">
+              <label htmlFor="language" className="font-medium text-sm">Language for Explanation</label>
+              <Select value={language} onValueChange={(value: 'en'|'hi'|'mr') => setLanguage(value)} disabled={isLoading}>
+                <SelectTrigger id="language">
+                  <SelectValue placeholder="Select Language" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="en">English</SelectItem>
+                  <SelectItem value="hi">Hindi</SelectItem>
+                  <SelectItem value="mr">Marathi</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
-          </div>
-        </CardContent>
-        <CardFooter>
-          <Button onClick={handleSubmit} disabled={isLoading || !file} className="w-full">
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Analyzing...
-              </>
-            ) : (
-              'Explain My Report'
-            )}
-          </Button>
-        </CardFooter>
-      </Card>
-      
-      <Card className="shadow-lg flex flex-col min-h-[300px]">
-        <CardHeader>
-            <CardTitle>Results</CardTitle>
-            <CardDescription>The explanation will appear below.</CardDescription>
-        </CardHeader>
-        <CardContent className="flex-1 flex items-center justify-center">
-            {!filePreview && !isLoading && !result && (
-                <div className="text-center text-muted-foreground">
-                    <FileText className="mx-auto h-12 w-12" />
-                    <p className="mt-2">Upload a report to see results here.</p>
-                </div>
-            )}
+            <div className="space-y-2">
+              <label htmlFor="file-upload" className="font-medium text-sm">Upload Report</label>
+              <div className="flex items-center gap-2">
+                <Input
+                  id="file-upload"
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleFileChange}
+                  accept="image/*,.pdf"
+                  className="hidden"
+                  disabled={isLoading}
+                />
+                <Button variant="outline" onClick={() => fileInputRef.current?.click()} disabled={isLoading}>
+                  <Upload className="mr-2 h-4 w-4" />
+                  {file ? 'Change file' : 'Choose file'}
+                </Button>
+                {file && <span className="text-sm text-muted-foreground truncate">{file.name}</span>}
+              </div>
+            </div>
+          </CardContent>
+          <CardFooter>
+            <Button onClick={handleSubmit} disabled={isLoading || !file} className="w-full">
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Analyzing...
+                </>
+              ) : (
+                'Explain My Report'
+              )}
+            </Button>
+          </CardFooter>
+        </Card>
+        
+        <Card className="shadow-lg flex flex-col min-h-[300px]">
+          <CardHeader>
+              <CardTitle>Results</CardTitle>
+              <CardDescription>The explanation will appear below.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-1 flex items-center justify-center">
+              {!filePreview && !isLoading && !result && (
+                  <div className="text-center text-muted-foreground">
+                      <FileText className="mx-auto h-12 w-12" />
+                      <p className="mt-2">Upload a report to see results here.</p>
+                  </div>
+              )}
 
-            {isLoading && (
-                 <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                    <Loader2 className="h-12 w-12 animate-spin text-primary"/>
-                    <p>Our AI is analyzing your report...</p>
-                 </div>
-            )}
-            
-            {error && (
-                <Alert variant="destructive">
-                    <CircleAlert className="h-4 w-4" />
-                    <AlertTitle>Error</AlertTitle>
-                    <AlertDescription>{error}</AlertDescription>
-                </Alert>
-            )}
+              {isLoading && (
+                  <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                      <Loader2 className="h-12 w-12 animate-spin text-primary"/>
+                      <p>Our AI is analyzing your report...</p>
+                  </div>
+              )}
+              
+              {error && (
+                  <Alert variant="destructive">
+                      <CircleAlert className="h-4 w-4" />
+                      <AlertTitle>Error</AlertTitle>
+                      <AlertDescription>{error}</AlertDescription>
+                  </Alert>
+              )}
 
-            {result && (
-                <div className="space-y-4 w-full">
-                    <h3 className="font-semibold">Simplified Explanation:</h3>
-                    <p className="text-sm text-foreground bg-accent/50 p-4 rounded-md">{result.explanation}</p>
-                    <div className="space-y-2">
-                        <h3 className="font-semibold">Audio Explanation:</h3>
-                        <div className="flex items-center gap-2">
-                            <Volume2 className="h-5 w-5 text-primary" />
-                            <audio controls src={result.explanationAudio} className="w-full h-10">
-                                Your browser does not support the audio element.
-                            </audio>
-                        </div>
-                    </div>
-                </div>
-            )}
+              {result && (
+                  <div className="space-y-4 w-full">
+                      <h3 className="font-semibold">Simplified Explanation:</h3>
+                      <p className="text-sm text-foreground bg-accent/50 p-4 rounded-md">{result.explanation}</p>
+                      <div className="space-y-2">
+                          <h3 className="font-semibold">Audio Explanation:</h3>
+                          <div className="flex items-center gap-2">
+                              <Volume2 className="h-5 w-5 text-primary" />
+                              <audio controls src={result.explanationAudio} className="w-full h-10">
+                                  Your browser does not support the audio element.
+                              </audio>
+                          </div>
+                      </div>
+                  </div>
+              )}
 
-            {filePreview && !result && !isLoading && !error && (
-                <div className="relative w-full h-full max-h-96 rounded-md overflow-hidden border">
-                     <Image src={filePreview} alt="Lab report preview" layout="fill" objectFit="contain" />
-                </div>
-            )}
-        </CardContent>
-      </Card>
+              {filePreview && !result && !isLoading && !error && (
+                  <div className="relative w-full h-full max-h-96 rounded-md overflow-hidden border">
+                      <Image src={filePreview} alt="Lab report preview" fill={true} objectFit="contain" />
+                  </div>
+              )}
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

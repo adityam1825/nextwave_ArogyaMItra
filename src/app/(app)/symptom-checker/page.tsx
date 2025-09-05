@@ -113,106 +113,108 @@ export default function SymptomCheckerPage() {
   };
 
   return (
-    <Card className="h-[calc(100vh-8rem)] w-full flex flex-col shadow-lg">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>AI Symptom Checker</CardTitle>
-        <Select value={language} onValueChange={(value: 'en'|'hi'|'mr') => setLanguage(value)}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Select Language" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="en">English</SelectItem>
-            <SelectItem value="hi">Hindi</SelectItem>
-            <SelectItem value="mr">Marathi</SelectItem>
-          </SelectContent>
-        </Select>
-      </CardHeader>
-      <CardContent className="flex-1 overflow-hidden">
-        <ScrollArea className="h-full pr-4" ref={scrollAreaRef}>
-          <div className="space-y-6">
-            {messages.length === 0 && (
-                <div className="text-center text-muted-foreground pt-16">
-                    <Stethoscope className="mx-auto h-12 w-12" />
-                    <p className="mt-2">Describe your symptoms to get started.</p>
-                </div>
-            )}
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                className={cn(
-                  'flex items-start gap-4',
-                  message.role === 'user' ? 'justify-end' : 'justify-start'
-                )}
-              >
-                {message.role === 'assistant' && (
-                  <Avatar className="h-8 w-8 border">
-                    <AvatarFallback><Bot className="h-5 w-5 text-primary" /></AvatarFallback>
-                  </Avatar>
-                )}
-                <div
-                  className={cn(
-                    'max-w-md rounded-lg p-3',
-                    message.role === 'user'
-                      ? 'bg-primary/20'
-                      : 'bg-accent'
-                  )}
-                >
-                  {message.result && (
-                     <div className="flex items-center gap-2 mb-2">
-                        <UrgencyBadge urgency={message.result.urgency} />
+    <div className="container mx-auto py-8">
+        <Card className="h-[calc(100vh-10rem)] w-full flex flex-col shadow-lg">
+        <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle>AI Symptom Checker</CardTitle>
+            <Select value={language} onValueChange={(value: 'en'|'hi'|'mr') => setLanguage(value)}>
+            <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Select Language" />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectItem value="en">English</SelectItem>
+                <SelectItem value="hi">Hindi</SelectItem>
+                <SelectItem value="mr">Marathi</SelectItem>
+            </SelectContent>
+            </Select>
+        </CardHeader>
+        <CardContent className="flex-1 overflow-hidden">
+            <ScrollArea className="h-full pr-4" ref={scrollAreaRef}>
+            <div className="space-y-6">
+                {messages.length === 0 && (
+                    <div className="text-center text-muted-foreground pt-16">
+                        <Stethoscope className="mx-auto h-12 w-12" />
+                        <p className="mt-2">Describe your symptoms to get started.</p>
                     </div>
-                  )}
-                  <p className="text-sm whitespace-pre-wrap">{message.text}</p>
-                   {message.result && (
-                     <p className="text-xs text-muted-foreground mt-2 italic">{message.result.disclaimer}</p>
-                   )}
-                </div>
-                 {message.role === 'user' && (
-                  <Avatar className="h-8 w-8 border">
-                    <AvatarFallback><User className="h-5 w-5" /></AvatarFallback>
-                  </Avatar>
                 )}
-              </div>
-            ))}
-             {isLoading && (
-              <div className="flex items-start gap-4 justify-start">
-                  <Avatar className="h-8 w-8 border">
-                    <AvatarFallback><Bot className="h-5 w-5 text-primary" /></AvatarFallback>
-                  </Avatar>
-                  <div className="max-w-md rounded-lg p-3 bg-accent animate-pulse">
-                    <p className="text-sm">Thinking...</p>
-                  </div>
-              </div>
-            )}
-          </div>
-        </ScrollArea>
-      </CardContent>
-      <CardFooter className="border-t pt-6">
-        <form onSubmit={handleSubmit} className="flex w-full items-start gap-2">
-          <Textarea
-            name="symptoms"
-            placeholder="Describe your symptoms... e.g., 'I have a fever and a headache.'"
-            className="flex-1 resize-none"
-            rows={1}
-            disabled={isLoading}
-          />
-          <Button type="button" variant="outline" size="icon" disabled={isLoading}>
-            <Mic className="h-5 w-5" />
-            <span className="sr-only">Use microphone</span>
-          </Button>
-          <Button type="submit" size="icon" disabled={isLoading}>
-            <Send className="h-5 w-5" />
-            <span className="sr-only">Send</span>
-          </Button>
-        </form>
-      </CardFooter>
-      <Alert className="mt-4 border-accent bg-accent/50">
-        <CircleAlert className="h-4 w-4" />
-        <AlertTitle>Disclaimer</AlertTitle>
-        <AlertDescription>
-          This is AI guidance only, not a replacement for doctors. For medical emergencies, please call your local emergency number immediately.
-        </AlertDescription>
-      </Alert>
-    </Card>
+                {messages.map((message) => (
+                <div
+                    key={message.id}
+                    className={cn(
+                    'flex items-start gap-4',
+                    message.role === 'user' ? 'justify-end' : 'justify-start'
+                    )}
+                >
+                    {message.role === 'assistant' && (
+                    <Avatar className="h-8 w-8 border">
+                        <AvatarFallback><Bot className="h-5 w-5 text-primary" /></AvatarFallback>
+                    </Avatar>
+                    )}
+                    <div
+                    className={cn(
+                        'max-w-md rounded-lg p-3',
+                        message.role === 'user'
+                        ? 'bg-primary/20'
+                        : 'bg-accent'
+                    )}
+                    >
+                    {message.result && (
+                        <div className="flex items-center gap-2 mb-2">
+                            <UrgencyBadge urgency={message.result.urgency} />
+                        </div>
+                    )}
+                    <p className="text-sm whitespace-pre-wrap">{message.text}</p>
+                    {message.result && (
+                        <p className="text-xs text-muted-foreground mt-2 italic">{message.result.disclaimer}</p>
+                    )}
+                    </div>
+                    {message.role === 'user' && (
+                    <Avatar className="h-8 w-8 border">
+                        <AvatarFallback><User className="h-5 w-5" /></AvatarFallback>
+                    </Avatar>
+                    )}
+                </div>
+                ))}
+                {isLoading && (
+                <div className="flex items-start gap-4 justify-start">
+                    <Avatar className="h-8 w-8 border">
+                        <AvatarFallback><Bot className="h-5 w-5 text-primary" /></AvatarFallback>
+                    </Avatar>
+                    <div className="max-w-md rounded-lg p-3 bg-accent animate-pulse">
+                        <p className="text-sm">Thinking...</p>
+                    </div>
+                </div>
+                )}
+            </div>
+            </ScrollArea>
+        </CardContent>
+        <CardFooter className="border-t pt-6">
+            <form onSubmit={handleSubmit} className="flex w-full items-start gap-2">
+            <Textarea
+                name="symptoms"
+                placeholder="Describe your symptoms... e.g., 'I have a fever and a headache.'"
+                className="flex-1 resize-none"
+                rows={1}
+                disabled={isLoading}
+            />
+            <Button type="button" variant="outline" size="icon" disabled={isLoading}>
+                <Mic className="h-5 w-5" />
+                <span className="sr-only">Use microphone</span>
+            </Button>
+            <Button type="submit" size="icon" disabled={isLoading}>
+                <Send className="h-5 w-5" />
+                <span className="sr-only">Send</span>
+            </Button>
+            </form>
+        </CardFooter>
+        <Alert className="mt-4 border-accent bg-accent/50">
+            <CircleAlert className="h-4 w-4" />
+            <AlertTitle>Disclaimer</AlertTitle>
+            <AlertDescription>
+            This is AI guidance only, not a replacement for doctors. For medical emergencies, please call your local emergency number immediately.
+            </AlertDescription>
+        </Alert>
+        </Card>
+    </div>
   );
 }
