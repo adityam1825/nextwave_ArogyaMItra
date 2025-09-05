@@ -122,16 +122,11 @@ const explainLabReportFlow = ai.defineFlow(
       labReportData: extractedText,
     });
 
-    let explanation = explanationOutput!.explanation;
+    let finalExplanation = explanationOutput!.explanation;
 
     if (input.language !== 'en') {
-      explanation = await translateText(explanation, input.language);
+      finalExplanation = await translateText(finalExplanation, input.language);
     }
-    
-    const disclaimer = "This is AI guidance only, not a replacement for doctors.";
-    const translatedDisclaimer = await translateText(disclaimer, input.language);
-
-    const finalExplanation = `${explanation}\n\n${translatedDisclaimer}`;
 
     const explanationAudio = await textToSpeech(finalExplanation);
 
