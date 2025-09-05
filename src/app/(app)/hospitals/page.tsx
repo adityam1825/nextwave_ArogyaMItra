@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -105,8 +106,10 @@ export default function HospitalsPage() {
                              <p className="text-center text-xs text-muted-foreground pt-4">
                                 For immediate emergencies, always call your local emergency number.
                             </p>
-                             <Button size="lg" variant="destructive" className="w-full h-16 text-xl font-bold mt-2">
-                                <CircleAlert className="mr-4 h-8 w-8" /> SOS
+                             <Button size="lg" variant="destructive" className="w-full h-16 text-xl font-bold mt-2" asChild>
+                                <a href="tel:112">
+                                    <CircleAlert className="mr-4 h-8 w-8" /> SOS - Dial 112
+                                </a>
                             </Button>
                         </CardContent>
                     </Card>
