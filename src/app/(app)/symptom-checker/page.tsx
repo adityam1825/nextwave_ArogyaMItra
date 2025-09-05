@@ -26,6 +26,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { useToast } from '@/hooks/use-toast';
 
 const UrgencyBadge: React.FC<{ urgency: Urgency }> = ({ urgency }) => {
   const urgencyConfig = {
@@ -58,8 +59,12 @@ const UrgencyBadge: React.FC<{ urgency: Urgency }> = ({ urgency }) => {
 export default function SymptomCheckerPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [language, setLanguage] = useState<'en' | 'hi' | 'mr'>('en');
+  const [symptoms, setSymptoms] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -70,10 +75,68 @@ export default function SymptomCheckerPage() {
     }
   }, [messages]);
 
+  useEffect(() => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.lang = language;
+      
+      recognition.onstart = () => {
+        setIsRecording(true);
+      };
+      
+      recognition.onend = () => {
+        setIsRecording(false);
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = Array.from(event.results)
+          .map(result => result[0])
+          .map(result => result.transcript)
+          .join('');
+        setSymptoms(transcript);
+      };
+
+      recognition.onerror = (event) => {
+        console.error('Speech recognition error:', event.error);
+        toast({
+          variant: 'destructive',
+          title: 'Speech Recognition Error',
+          description: event.error === 'not-allowed' 
+            ? 'Microphone access denied. Please allow microphone access in your browser settings.'
+            : 'An error occurred during speech recognition.',
+        });
+        setIsRecording(false);
+      };
+
+      recognitionRef.current = recognition;
+    } else {
+        console.warn('Speech Recognition API not supported in this browser.');
+    }
+  }, [language, toast]);
+
+  const handleMicClick = () => {
+    const recognition = recognitionRef.current;
+    if (!recognition) {
+        toast({
+          variant: 'destructive',
+          title: 'Unsupported Feature',
+          description: 'Speech recognition is not supported in your browser.',
+        });
+        return;
+    }
+    
+    if (isRecording) {
+      recognition.stop();
+    } else {
+      recognition.start();
+    }
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const symptoms = formData.get('symptoms') as string;
 
     if (!symptoms.trim()) return;
 
@@ -109,7 +172,7 @@ export default function SymptomCheckerPage() {
     }
     
     setIsLoading(false);
-    (event.target as HTMLFormElement).reset();
+    setSymptoms('');
   };
 
   return (
@@ -195,13 +258,15 @@ export default function SymptomCheckerPage() {
                 placeholder="Describe your symptoms... e.g., 'I have a fever and a headache.'"
                 className="flex-1 resize-none"
                 rows={1}
+                value={symptoms}
+                onChange={(e) => setSymptoms(e.target.value)}
                 disabled={isLoading}
             />
-            <Button type="button" variant="outline" size="icon" disabled={isLoading}>
-                <Mic className="h-5 w-5" />
-                <span className="sr-only">Use microphone</span>
+            <Button type="button" variant={isRecording ? 'destructive' : 'outline'} size="icon" onClick={handleMicClick} disabled={isLoading}>
+                <Mic className={cn("h-5 w-5", isRecording && "animate-pulse")} />
+                <span className="sr-only">{isRecording ? 'Stop recording' : 'Use microphone'}</span>
             </Button>
-            <Button type="submit" size="icon" disabled={isLoading}>
+            <Button type="submit" size="icon" disabled={isLoading || !symptoms.trim()}>
                 <Send className="h-5 w-5" />
                 <span className="sr-only">Send</span>
             </Button>
