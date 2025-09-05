@@ -21,7 +21,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Bot, CircleAlert, Mic, Send, User, Stethoscope } from 'lucide-react';
+import { Bot, CircleAlert, Mic, Send, User, Stethoscope, Pill, ShoppingCart, Volume2 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -159,6 +159,9 @@ export default function SymptomCheckerPage() {
           urgency: result.urgency,
           explanation: result.explanation,
           disclaimer: result.disclaimer,
+          suggestedMedicine: result.suggestedMedicine,
+          shoppingLink: result.shoppingLink,
+          explanationAudio: result.explanationAudio,
         },
       };
       setMessages((prev) => [...prev, assistantMessage]);
@@ -214,22 +217,50 @@ export default function SymptomCheckerPage() {
                     </Avatar>
                     )}
                     <div
-                    className={cn(
-                        'max-w-md rounded-lg p-3',
-                        message.role === 'user'
-                        ? 'bg-primary/20'
-                        : 'bg-accent'
-                    )}
-                    >
-                    {message.result && (
-                        <div className="flex items-center gap-2 mb-2">
-                            <UrgencyBadge urgency={message.result.urgency} />
-                        </div>
-                    )}
-                    <p className="text-sm whitespace-pre-wrap">{message.text}</p>
-                    {message.result && (
-                        <p className="text-xs text-muted-foreground mt-2 italic">{message.result.disclaimer}</p>
-                    )}
+                        className={cn(
+                            'max-w-md rounded-lg p-3',
+                            message.role === 'user'
+                            ? 'bg-primary/20'
+                            : 'bg-accent'
+                        )}
+                        >
+                        {message.result && (
+                            <div className="flex items-center gap-2 mb-2">
+                                <UrgencyBadge urgency={message.result.urgency} />
+                            </div>
+                        )}
+                        <p className="text-sm whitespace-pre-wrap">{message.text}</p>
+                        
+                        {message.result?.explanationAudio && (
+                           <div className="mt-3 flex items-center gap-2">
+                               <Volume2 className="h-5 w-5 text-primary" />
+                               <audio controls src={message.result.explanationAudio} className="w-full h-8">
+                                   Your browser does not support the audio element.
+                               </audio>
+                           </div>
+                        )}
+
+                        {message.result?.suggestedMedicine && (
+                            <div className="mt-4 space-y-3 pt-3 border-t border-border">
+                               <div className="flex items-center gap-2">
+                                    <Pill className="h-5 w-5 text-primary"/>
+                                    <h4 className="font-semibold text-sm">Suggested Medicine:</h4>
+                               </div>
+                               <p className="text-sm">{message.result.suggestedMedicine}</p>
+                               {message.result.shoppingLink && (
+                                   <Button size="sm" asChild>
+                                       <a href={message.result.shoppingLink} target="_blank" rel="noopener noreferrer">
+                                           <ShoppingCart className="mr-2 h-4 w-4"/>
+                                           Find Online
+                                       </a>
+                                   </Button>
+                               )}
+                            </div>
+                        )}
+                        
+                        {message.result?.disclaimer && (
+                            <p className="text-xs text-muted-foreground mt-3 pt-3 border-t border-border italic">{message.result.disclaimer}</p>
+                        )}
                     </div>
                     {message.role === 'user' && (
                     <Avatar className="h-8 w-8 border">

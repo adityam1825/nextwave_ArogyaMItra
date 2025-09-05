@@ -5,6 +5,9 @@ export type SymptomCheckResult = {
   urgency: Urgency;
   explanation: string;
   disclaimer: string;
+  suggestedMedicine?: string;
+  shoppingLink?: string;
+  explanationAudio?: string;
 };
 
 export type Message = {
